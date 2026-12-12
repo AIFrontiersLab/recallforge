@@ -1,0 +1,53 @@
+{
+  "boxes": [
+    {
+      "detail": "Input text is tokenized into manageable units.",
+      "id": "1",
+      "label": "Input Tokenization"
+    },
+    {
+      "detail": "Tokens pass through frozen 4-bit quantized base model layers.",
+      "id": "2",
+      "label": "Frozen Base Model"
+    },
+    {
+      "detail": "Compute low-rank updates at attention layers for weight matrices.",
+      "id": "3",
+      "label": "LoRA Adapters"
+    },
+    {
+      "detail": "Gradients are computed only for LoRA parameters (unquantized, 32-bit/16-bit).",
+      "id": "4",
+      "label": "Gradient Computation"
+    },
+    {
+      "detail": "Maintained only for the small set of LoRA parameters.",
+      "id": "5",
+      "label": "Optimizer States"
+    }
+  ],
+  "flows": [
+    {
+      "from": "1",
+      "label": "Tokenized input flows to base model",
+      "to": "2"
+    },
+    {
+      "from": "2",
+      "label": "Pass through quantized layers",
+      "to": "3"
+    },
+    {
+      "from": "3",
+      "label": "Compute low-rank updates",
+      "to": "4"
+    },
+    {
+      "from": "4",
+      "label": "Update LoRA parameters",
+      "to": "5"
+    }
+  ],
+  "subtitle": "Hybrid Compression & Adaptation",
+  "title": "QLoRA Memory Lab"
+}

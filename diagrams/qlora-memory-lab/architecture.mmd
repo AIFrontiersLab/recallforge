@@ -1,0 +1,25 @@
+flowchart LR
+  1["Input Tokenization"]
+  2["Frozen Base Model"]
+  3["LoRA Adapters"]
+  4["Gradient Computation"]
+  5["Optimizer States"]
+  1 -->|Tokenized input flows to base model| 2
+  2 -->|Pass through quantized layers| 3
+  3 -->|Compute low-rank updates| 4
+  4 -->|Update LoRA parameters| 5
+
+flowchart TB
+  subgraph happy [Happy path]
+    h_1["Input Tokenization"]
+    h_2["Frozen Base Model"]
+    h_3["LoRA Adapters"]
+    h_4["Gradient Computation"]
+    h_5["Optimizer States"]
+    h_1 --> h_2
+    h_2 --> h_3
+    h_3 --> h_4
+    h_4 --> h_5
+  end
+  fail["Failure / abstain"]
+  h_5 -.-> fail
